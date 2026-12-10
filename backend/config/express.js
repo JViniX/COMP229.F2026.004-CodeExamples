@@ -2,6 +2,9 @@ const express = require('express');
 var createError = require('http-errors');
 var logger = require('morgan');
 var cors = require('cors');
+var firebaseAdmin = require('./firebaseAdmin');
+
+firebaseAdmin(); // Initialize firebase
 
 // Import the routers
 var indexRouter = require('../app/routers/index');
