@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Ingredients from './components/Ingredients';
+import Ingredients from '../components/Ingredients';
 
 function DemoComponent() {
 

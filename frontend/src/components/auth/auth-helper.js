@@ -1,41 +1,43 @@
-import { jwtDecode } from "jwt-decode";
+import { signOut } from 'firebase/auth'
+import { auth } from '../../firebase'
 
-const authenticate = (token, cb)=>{
+const authenticate = (payload, cb)=>{
     if(typeof window !== "undefined"){
-        sessionStorage.setItem('token', token);
-    
-        let payload = jwtDecode(token);
-        sessionStorage.setItem('username', payload.username);
+        sessionStorage.setItem("token", payload.accessToken);
+
+        sessionStorage.setItem("userId", payload.uid);
+        sessionStorage.setItem("username", payload.displayName);
+        sessionStorage.setItem("email", payload.email);
     }
     cb();
 }
 
 const isAuthenticated = ()=>{
-  if (typeof window === "undefined") {
-    return false;
-  }
-  return !!sessionStorage.getItem('token');
+    if(typeof window === "undefined"){
+        return false;
+    }
+    return !!sessionStorage.getItem('token');
 }
 
 const getToken = ()=>{
-  if (typeof window === "undefined") {
-    return false;
-  }
-  return sessionStorage.getItem('token');
+    if(typeof window === "undefined"){
+        return false;
+    }
+    return sessionStorage.getItem('token');
 }
 
 const getUsername = ()=>{
-  if (typeof window === "undefined") {
-    return false;
-  }
-  return sessionStorage.getItem('username');
+    if(typeof window === "undefined"){
+        return false;
+    }
+    return sessionStorage.getItem('username');
 }
 
-const clearJWT = ()=>{
-  if (typeof window !== "undefined") {
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('username');
-  }
+const logoutAndClear = async ()=>{
+    if(typeof window !== "undefined"){
+        sessionStorage.clear();
+        await signOut(auth);
+    }    
 }
 
-export {authenticate, getToken, isAuthenticated, getUsername, clearJWT} 
+export { authenticate, isAuthenticated, getToken, getUsername, logoutAndClear }

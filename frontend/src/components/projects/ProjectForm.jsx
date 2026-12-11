@@ -1,49 +1,94 @@
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-function ProjectForm( {project, handleChange, handleSubmit } ) {
+function ProjectForm({ project = {}, handleChange, handleSubmit }) {
     const navigate = useNavigate();
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [previewUrl, setPreviewUrl] = useState('');
+
+    useEffect(() => {
+        if (!selectedImage) {
+            setPreviewUrl(project.imageUrl || '');
+            return;
+        }
+
+        const objectUrl = URL.createObjectURL(selectedImage);
+        setPreviewUrl(objectUrl);
+
+        return () => {
+            URL.revokeObjectURL(objectUrl);
+        };
+    }, [selectedImage, project.imageUrl]); // Update the preview when the selected image or project image URL changes
+
+    const handleImageChange = (event) => {
+        const file = event.target.files?.[0] || null;
+        setSelectedImage(file);
+    };
+
+    const handleFormSubmit = (event) => {
+        handleSubmit(event, selectedImage); // Pass the selected image to the parent component's handleSubmit function
+    };
 
     return (
-        <form onSubmit={handleSubmit} className="form">
-            <input type="hidden" name="id" value={project.id || ""} />
-
+        <form onSubmit={handleFormSubmit} className="form">
             <div className="form-group">
-                <label htmlFor="titleTextField">Title</label>
+                <label htmlFor="title">Title</label>
                 <input
-                    id="titleTextField"
-                    name="title"
+                    type="text"
                     className="form-control"
-                    placeholder="Enter the title of the project"
-                    value={project.title || ""}
+                    id="title" name="title"
+                    placeholder="Enter title"
+                    value={project.title || ''}
                     onChange={handleChange}
-                    required
                 />
             </div>
 
             <div className="form-group">
-                <label htmlFor="CompletionTextField">Completion</label>
+                <label htmlFor="description">Description</label>
                 <input
-                    id="CompletionTextField"
-                    name="completion"
+                    type="text"
+                    className="form-control"
+                    id="description" name="description"
+                    placeholder="Enter description"
+                    value={project.description || ''}
+                    onChange={handleChange}
+                />
+            </div>
+
+            <div className="form-group">
+                <label htmlFor="completion">Completion</label>
+                <input
                     type="date"
                     className="form-control"
-                    value={project.completion ? new Date(project.completion).toISOString().split('T')[0] : ""}
+                    id="completion" name="completion"
+                    placeholder="Enter completion"
+                    value={project.completion || ''}
                     onChange={handleChange}
                 />
             </div>
 
             <div className="form-group">
-                <label htmlFor="descriptionTextField">Description</label>
-                <textarea
-                    id="descriptionTextField"
-                    name="description"
+                <label htmlFor="imageFile">Project Image</label>
+                <input
+                    type="file"
                     className="form-control"
-                    placeholder="Enter the description of the project"
-                    value={project.description || ""}
-                    onChange={handleChange}
-                    required
+                    id="imageFile"
+                    name="imageFile"
+                    accept="image/*"
+                    onChange={handleImageChange}
                 />
+
+                {previewUrl && (
+                    <div style={{ marginTop: '12px' }}>
+                        <img
+                            src={previewUrl}
+                            alt="Project preview"
+                            style={{ maxWidth: '100%', maxHeight: '220px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #ddd' }}
+                        />
+                    </div>
+                )}
             </div>
+
 
             <button className="btn btn-primary" type="submit">
                 <i className="fas fa-edit"></i> Submit
@@ -54,7 +99,7 @@ function ProjectForm( {project, handleChange, handleSubmit } ) {
                 Cancel
             </button>
         </form>
-    );
+    )
 }
 
 export default ProjectForm;
