@@ -1,18 +1,17 @@
-import { Outlet, NavLink, Link, useLocation } from "react-router-dom";
+import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
 import image_logo from "../assets/image_logo.png"
-import { isAuthenticated, getUsername, clearJWT } from "./auth/auth-helper";
+import { isAuthenticated, getUsername, logoutAndClear } from "./auth/auth-helper";
 
-const Header = () => {
+function Layout() {
 
   const location = useLocation();
 
-  const signoutClick = () => {
-    clearJWT();
+  const signOutClick = async () => {
+    await logoutAndClear();
   }
 
   return (
-    <>
-      {/* -- Main Nav bar  -- */}
+    <div>
       <nav className="navbar navbar-expand-sm bg-dark navbar-dark fixed-top">
         <div className="container-fluid">
           {/* -- Brand/logo -- */}
@@ -37,50 +36,62 @@ const Header = () => {
               </li>
               <li className="nav-item">
                 <NavLink className="nav-link" to="/about">
-                  <i className="fas fa-home"></i> About
+                  <i className="fa-solid fa-circle-info"></i> About
                 </NavLink>
               </li>
-              <li className="nav-item dropdown">
-                <Link className='nav-link dropdown-toggle' to="#" role="button" data-bs-toggle="dropdown">
-                  <i className="fa-solid fa-barcode"></i> Project
-                </Link>
-                <ul className="dropdown-menu">
-                  <li>
-                    <NavLink className="dropdown-item" to="/projects/list">
-                      <i className="fa-regular fa-rectangle-list"></i> Project List
-                    </NavLink>
-                  </li>
-                  <li>
-                    <NavLink className="dropdown-item" to="/projects/add">
-                      <i className="fa-solid fa-square-plus"></i> Add a new Item
-                    </NavLink>
-                  </li>
-                </ul>
-              </li >
               <li className="nav-item">
-                <NavLink className="nav-link" to="/users/list">
-                  <i className="fas fa-user"></i> Users
+                <NavLink className="nav-link" to="/services">
+                  <i className="fa-solid fa-hand-holding-dollar"></i> Services
                 </NavLink>
-              </li >
+              </li>
               <li className="nav-item">
-                {!isAuthenticated() &&
+                <NavLink className="nav-link" to="/references">
+                  <i className="fa-solid fa-book"></i> References
+                </NavLink>
+              </li>
+
+              {!isAuthenticated() &&
+                <li className="nav-item">
                   <NavLink className="nav-link" to="/users/signin">
-                    <i className="fa-solid fa-right-to-bracket"></i> Signin
-                  </NavLink>}
-                {isAuthenticated() &&
-                  <Link className="nav-link" to="/" onClick={signoutClick}>
-                    <i className="fa-solid fa-right-from-bracket"></i> Sign-out ({getUsername()})
-                  </Link>}
-              </li>
+                    <i className="fa-solid fa-right-to-bracket"></i> Sign in
+                  </NavLink>
+                </li>
+              }
+              {isAuthenticated() &&
+
+                <li className="nav-item dropdown">
+                  <Link className='nav-link dropdown-toggle' to="#" role="button" data-bs-toggle="dropdown">
+                    <i className="fa-solid fa-user"></i> {getUsername()}
+                  </Link>
+                  <ul className="dropdown-menu">
+                    <li>
+                      <NavLink className="dropdown-item" to="/admin/projects">
+                        <i className="fa-regular fa-rectangle-list"></i> Project List
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink className="dropdown-item" to="/admin/projects/add">
+                        <i className="fa-solid fa-square-plus"></i> Add a new Item
+                      </NavLink>
+                    </li>
+                    <li>
+                      <Link className="dropdown-item" to="/" onClick={signOutClick}>
+                        <i className="fa-solid fa-right-from-bracket"></i> Sign-out
+                      </Link>
+                    </li>
+                  </ul>
+                </li >
+
+              }
+
             </ul >
           </div>
         </div>
       </nav >
-      <div className="container" style={{ paddingBottom: 80 }}></div>
-
+      <div className="container" style={{ paddingTop: 60 }} />
       <Outlet />
-    </>
+    </div >
   )
-};
+}
 
-export default Header;
+export default Layout;

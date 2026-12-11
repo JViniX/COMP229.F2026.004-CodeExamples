@@ -1,44 +1,46 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
-import { list } from '../../datasource/api-project';
+import { list } from '../../datasource/api-projects';
 import ListProjectItem from './ListProjectItem';
 
-function ListProject() {
-    const [projectList, setProjectList] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [errorMsg, setErrorMsg] = useState('')
+function ListProjet() {
+    let [projectList, setProjectList] = useState([]);
+    let [isLoading, setIsLoading] = useState(true);
+    let [errorMsg, setErrorMsg] = useState('')
 
-    const LoadProject = () => {
+    const loadProjects = () => {
         list()
             .then((res) => {
                 if (res.success) {
                     setProjectList(res.data || []);
                 }
-                else{
+                else {
                     setErrorMsg(res.message);
                 }
+                setIsLoading(false);
             })
             .catch((err) => {
-                setErrorMsg(err.message);
+                alert(err.message);
                 console.log(err);
-            })
-            .finally(()=>{
-                setIsLoading(false);
             });
-    };
+    }
 
     useEffect(() => {
-        LoadProject();
-    }, []);
+        loadProjects();
+    }, [])
 
-return (
-        //   -- Main Content --
-        <main className="container">
+
+    const handleRemoved = () => {
+        loadProjects();
+    };
+
+    return (
+        <main className="container" style={{ paddingTop: 80 }}>
             <div className="row">
                 <h1>Project List</h1>
                 <p className="flash"><span>{errorMsg}</span></p>
                 <div>
-                    <Link to="/projects/add" className="btn btn-primary align-self-end" role="button">
+                    <Link to="/admin/projects/add" className="btn btn-primary align-self-end" role="button">
                         <i className="fas fa-plus-circle"></i>
                         Add a new Item
                     </Link>
@@ -47,17 +49,17 @@ return (
                 <br />
                 <div className="table-responsive" >
                     {isLoading && <div>Loading...</div>}
-                    {!isLoading && console.log("Project List: ", projectList)}
                     {!isLoading && projectList.length === 0 && <div>No projects found.</div>}
                     {!isLoading && projectList.length > 0 &&
                         <table className="table table-bordered table-striped table-hover">
                             <thead>
                                 {/* -- Header Row-- */}
                                 <tr>
+                                    <th className="text-center">Image</th>
                                     <th className="text-center">Title</th>
                                     <th className="text-center">Completion</th>
                                     <th className="text-center">Description</th>
-                                    <th className="text-center" colSpan="3">Actions</th>
+                                    <th className="text-center" colSpan="2">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -66,13 +68,14 @@ return (
                                     <ListProjectItem
                                         key={projectItem.id}
                                         project={projectItem}
-                                        onRemove={LoadProject} />
+                                        onRemoved={handleRemoved} />
                                 )}
                             </tbody>
                         </table>}
                 </div>
-            </div >
-        </main >)
+            </div>
+        </main>
+    );
 }
 
-export default ListProject;
+export default ListProjet;

@@ -1,8 +1,9 @@
 class UserModel
 {
-    constructor(firstName, lastName, email, password){
-        this.firstName = firstName
-        this.lastName = lastName
+    constructor(uid, firstname, lastname, email, password){
+        this.uid = uid
+        this.firstname = firstname
+        this.lastname = lastname
         this.email = email
         this.password = password
     }

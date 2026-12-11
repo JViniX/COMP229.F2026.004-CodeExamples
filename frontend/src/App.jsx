@@ -1,25 +1,20 @@
-import { useState } from 'react'
-import { BrowserRouter as Router } from 'react-router-dom'
-import heroImg from './assets/hero.png'
+import React from 'react'
+import { BrowserRouter as Router} from 'react-router-dom'
+
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import heroImg from './assets/hero.png'
+
 import './App.css'
 
-// import DemoComponent from './DemoComponent.jsx';
-import DemoComponent2 from './DemoCompoment2.jsx'
-import Projects from './pages/Projects.jsx'
-import Services from './pages/Services.jsx'
-import MainRouter from './mainRouter.jsx'
-import Layout from './components/Layout.jsx'
+import MainRouter from './mainRouter'
 
 function App() {
 
   return (
-    <>
-      <Router>
-        <MainRouter />
-      </Router>
-    </>
+    <Router>
+      <MainRouter />
+    </Router>
   )
 }
 

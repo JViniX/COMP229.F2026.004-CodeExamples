@@ -1,5 +1,3 @@
-
-let configDB = require('./config/db');
 let app = require('./config/express');
 var http = require('http');
 var debug = require('debug')('comp229:server');
@@ -11,7 +9,6 @@ var debug = require('debug')('comp229:server');
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
-configDB();
 
 var server = http.createServer(app);
 server.listen(port);

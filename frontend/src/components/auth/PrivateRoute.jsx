@@ -1,15 +1,16 @@
-import { useLocation, Navigate   } from 'react-router-dom'
-import { isAuthenticated } from './auth-helper'
+import { useLocation, Navigate } from "react-router-dom";
+import { isAuthenticated } from "./auth-helper";
 
-function PrivateRoute({ children }){
+function PrivateRoute({children}) {
 
-    let location = useLocation();
+    const location = useLocation();
 
     if(!isAuthenticated()){
-        return <Navigate to="/users/signin" state={{ from: location.pathname}} />
+        return <Navigate to="/users/signin" state={{from: location.pathname}} />
     }
 
-    return children
+    return children;
+
 }
 
-export default PrivateRoute
+export default PrivateRoute;
